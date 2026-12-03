@@ -68,7 +68,6 @@ footer{text-align:center;padding:28px;color:#71677f;font-size:10px;letter-spacin
 .auth-step{display:none}.auth-step.active{display:block}
 .auth-error{min-height:22px;color:#ff9ab9;font-size:12px;margin-top:12px}
 .auth-progress{font-size:10px;letter-spacing:.2em;color:#b99aff;margin-bottom:18px;text-transform:uppercase}
-
 </style>
 </head>
 <body>
@@ -87,12 +86,13 @@ footer{text-align:center;padding:28px;color:#71677f;font-size:10px;letter-spacin
       <div class="auth-progress">02 / 02 · экинчи кадам</div>
       <h2>Дагы бир кадам 💗</h2>
       <p>Экинчи сырсөздү киргиз. (эң биринчи сөз)</p>
-      <input id="Адина" type="password" placeholder="Сырсөз..." autocomplete="off">
+      <input id="secondPassword" type="password" placeholder="Сырсөз..." autocomplete="off">
       <button class="btn" id="unlockSite" style="width:100%">Катты ачуу ♡</button>
       <div class="auth-error" id="authError2"></div>
     </div>
   </div>
 </div>
+
 <div id="siteContent" style="display:none">
 <canvas id="stars"></canvas><div class="noise"></div>
 <nav><div class="logo">A<span>♥</span></div><div>бир кичинекей кат</div></nav>
@@ -170,18 +170,116 @@ footer{text-align:center;padding:28px;color:#71677f;font-size:10px;letter-spacin
 <footer>КИЧИНЕКЕЙ БАРАКЧА · ЧЫН ЖҮРӨКТӨН ЖАСАЛДЫ</footer>
 </div>
 <canvas id="burst"></canvas>
-</div>
-  <script>
-const SECOND_PASSWORD = "Адина"; // Эң биринчи сыр сөз...
 
-document.getElementById('unlockSite').addEventListener('click',()=>{
-  const v=document.getElementById('secondPassword').value;
-  if(v!==SECOND_PASSWORD){document.getElementById('authError2').textContent="Сырсөз туура эмес. Кайра аракет кыл.";return;}
-  document.getElementById('authScreen').style.display='none';
-  document.getElementById('siteContent').style.display='block';
+<script>
+const SECOND_PASSWORD = "Адина";
+
+document.getElementById('toStep2').addEventListener('click', () => {
+  const b = document.getElementById('birthdayGate').value;
+  const err = document.getElementById('authError1');
+  if (!b) {
+    err.textContent = "Туулган күндү тандап койчу.";
+    return;
+  }
+  err.textContent = "";
+  window.adinaBirthday = b;
+  document.getElementById('birthday').value = b;
+  document.getElementById('authStep1').classList.remove('active');
+  document.getElementById('authStep2').classList.add('active');
 });
 
-document.getElementById('secondPassword').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlockSite').click();});
+document.getElementById('unlockSite').addEventListener('click', () => {
+  const v = document.getElementById('secondPassword').value.trim();
+  const err = document.getElementById('authError2');
+  if (v !== SECOND_PASSWORD) {
+    err.textContent = "Сырсөз туура эмес. Кайра аракет кыл.";
+    return;
+  }
+  err.textContent = "";
+  document.getElementById('authScreen').style.display = 'none';
+  document.getElementById('siteContent').style.display = 'block';
+  revealCheck();
+});
+
+document.getElementById('secondPassword').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('unlockSite').click();
+});
+
+const reveals = document.querySelectorAll('.reveal');
+function revealCheck() {
+  reveals.forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.92) el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll', revealCheck);
+
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const yesMessage = document.getElementById('yesMessage');
+const burstCanvas = document.getElementById('burst');
+const bctx = burstCanvas.getContext('2d');
+let bits = [];
+
+function resizeBurst() {
+  burstCanvas.width = window.innerWidth;
+  burstCanvas.height = window.innerHeight;
+}
+resizeBurst();
+window.addEventListener('resize', resizeBurst);
+
+yesBtn.addEventListener('click', () => {
+  yesMessage.style.display = 'block';
+  for (let i = 0; i < 45; i++) {
+    bits.push({
+      x: window.innerWidth / 2,
+      y: window.innerHeight / 2,
+      vx: (Math.random() - 0.5) * 8,
+      vy: (Math.random() - 0.7) * 8,
+      life: 60 + Math.random() * 30,
+      size: 6 + Math.random() * 8
+    });
+  }
+});
+
+noBtn.addEventListener('mouseenter', () => {
+  const dx = (Math.random() - 0.5) * 140;
+  const dy = (Math.random() - 0.5) * 80;
+  noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+});
+
+const saveBtn = document.getElementById('saveAnswers');
+const shareBtn = document.getElementById('shareAnswers');
+const statusEl = document.getElementById('saveStatus');
+
+saveBtn.addEventListener('click', () => {
+  const b = document.getElementById('birthday').value || 'көрсөтүлгөн эмес';
+  const f = document.getElementById('flowers').value.trim() || 'көрсөтүлгөн эмес';
+  const text = `Адинанын жооптору:\nТуулган күнү: ${b}\nЖагымдуу гүлдөр: ${f}`;
+  statusEl.textContent = "Жооптор даярдалды. Көчүрүү баскычы аркылуу жөнөтө аласың.";
+  shareBtn.style.display = 'block';
+  shareBtn.onclick = () => {
+    navigator.clipboard?.writeText(text);
+    statusEl.textContent = "Жооптор алмашуу буферине көчүрүлдү!";
+  };
+});
+
+function animate() {
+  bctx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+  bits = bits.filter(p => p.life > 0);
+  for (const p of bits) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.15;
+    p.life--;
+    bctx.fillStyle = `rgba(255, 107, 157, ${Math.max(p.life / 80, 0)})`;
+    bctx.beginPath();
+    bctx.arc(p.x, p.y, p.size * 0.5, 0, Math.PI * 2);
+    bctx.fill();
+  }
+  requestAnimationFrame(animate);
+}
+animate();
 </script>
 </body>
 </html>
