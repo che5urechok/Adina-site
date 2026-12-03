@@ -78,7 +78,7 @@ footer{text-align:center;padding:28px;color:#71677f;font-size:10px;letter-spacin
     <div class="auth-step active" id="authStep1">
       <div class="auth-progress">01 / 02 · биринчи кадам</div>
       <h2>Салам, Адина.</h2>
-      <p>Кат — сенир туулган күнүң</p>
+      <p>Кат — сенин туулган күнүң</p>
       <input id="birthdayGate" type="date" aria-label="Туулган күнүң">
       <button class="btn" id="toStep2" style="width:100%">Улантуу →</button>
       <div class="auth-error" id="authError1"></div>
@@ -172,24 +172,16 @@ footer{text-align:center;padding:28px;color:#71677f;font-size:10px;letter-spacin
 <canvas id="burst"></canvas>
 </div>
   <script>
-const SECOND_PASSWORD = "Адина"; // Экинчи сыр сөз...
-window.adinaBirthday = " "
-window.adinaForgave = "Жооп берген жок";
-document.getElementById('toStep2').addEventListener('click',()=>{
- const v=document.getElementById('birthdayGate').value;
- if(!v){document.getElementById('authError1').textContent='Туулган күнүңдү тандап койчу.';return;}
- window.adinaBirthday=v;
- document.getElementById('authStep1').classList.remove('active');
- document.getElementById('authStep2').classList.add('active');
-});
-document.getElementById('unlockSite').addEventListener('click',()=>{
- const v=document.getElementById('secondPassword').value;
- if(v!==SECOND_PASSWORD){document.getElementById('authError2').textContent='Сырсөз туура эмес. Кайра аракет кыл.';return;}
- document.getElementById('authScreen').style.display='none';
- document.getElementById('siteContent').style.display='block';
-});
-document.getElementById('secondPassword').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlockSite').click();});
+const SECOND_PASSWORD = "Адина"; // Эң биринчи сыр сөз...
 
-function animate(){bc.clearRect(0,0,b.width,b.height);bits=bits.filter(p=>p.life>0);for(const p of bits){p.x+=p.vx*devicePixelRatio;p.y+=p.vy*devicePixelRatio;p.vy+=.045;p.life-=.014;bc.globalAlpha=p.life;bc.font=`${p.size*devicePixelRatio*3}px serif`;bc.fillText('♥',p.x,p.y)}bc.globalAlpha=1;requestAnimationFrame(animate)}animate();
+document.getElementById('unlockSite').addEventListener('click',()=>{
+  const v=document.getElementById('secondPassword').value;
+  if(v!==SECOND_PASSWORD){document.getElementById('authError2').textContent="Сырсөз туура эмес. Кайра аракет кыл.";return;}
+  document.getElementById('authScreen').style.display='none';
+  document.getElementById('siteContent').style.display='block';
+});
+
+document.getElementById('secondPassword').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlockSite').click();});
 </script>
-</body></html>
+</body>
+</html>
