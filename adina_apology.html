@@ -78,7 +78,7 @@ footer{text-align:center;padding:28px;color:#71677f;font-size:10px;letter-spacin
     <div class="auth-step active" id="authStep1">
       <div class="auth-progress">01 / 02 · биринчи кадам</div>
       <h2>Салам, Адина.</h2>
-      <p>Кичинекей катты ачыш үчүн туулган күнүңдү жазып койчу. Каалаган датаңды киргизсең болот.</p>
+      <p>Кат — сенир туулган күнүң</p>
       <input id="birthdayGate" type="date" aria-label="Туулган күнүң">
       <button class="btn" id="toStep2" style="width:100%">Улантуу →</button>
       <div class="auth-error" id="authError1"></div>
@@ -86,8 +86,8 @@ footer{text-align:center;padding:28px;color:#71677f;font-size:10px;letter-spacin
     <div class="auth-step" id="authStep2">
       <div class="auth-progress">02 / 02 · экинчи кадам</div>
       <h2>Дагы бир кадам 💗</h2>
-      <p>Экинчи сырсөздү киргиз. Бул жөн гана сайттын оюн-түрүндөгү ачкычы.</p>
-      <input id="secondPassword" type="password" placeholder="Сырсөз..." autocomplete="off">
+      <p>Экинчи сырсөздү киргиз. (эң биринчи сөз)</p>
+      <input id="Адина" type="password" placeholder="Сырсөз..." autocomplete="off">
       <button class="btn" id="unlockSite" style="width:100%">Катты ачуу ♡</button>
       <div class="auth-error" id="authError2"></div>
     </div>
@@ -100,9 +100,9 @@ footer{text-align:center;padding:28px;color:#71677f;font-size:10px;letter-spacin
 <header class="hero">
   <div class="heart h1"></div><div class="heart h2"></div><div class="heart h3"></div>
   <div class="hero-inner">
-    <div class="eyebrow">чын жүрөктөн</div>
+    <div class="eyebrow">сен үчүн</div>
     <h1>Адина,<br><em>сага...</em></h1>
-    <p class="intro">Кээ бир сөздөрдү бетме-бет айтуу кыйын болот. Ошондуктан сага ушул кичинекей баракчаны арнадым.</p>
+    <p class="intro">Кээ бир сөздөрдү бетме-бет айтуу кыйын болот.</p>
     <button class="btn" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Катты окуу <span>↓</span></button>
     <div class="scroll">жай гана ылдый түш<i></i></div>
   </div>
@@ -126,7 +126,7 @@ footer{text-align:center;padding:28px;color:#71677f;font-size:10px;letter-spacin
     <p class="copy">Сенин ордуңда болсом, мен да көңүлүм калмак болушу мүмкүн. Ошондуктан сенин сезимиңди түшүнүүгө аракет кылып жатам. Кечирим сураганым менен баары дароо мурункудай болуп кетет деп күтпөйм.</p>
     <div class="note">Мага эң негизгиси — сенин көңүлүңдү оорутканымды түшүнүп, мындан кийин сөзүмө да, кылган ишиме да көбүрөөк көңүл буруу.</div>
     <div class="divider"></div>
-    <p class="copy">Эгер бир аз убакыт керек болсо, түшүнөм. Сени шаштыргым келбейт. Болгону, сага айта турган сөзүм ушул болчу.</p>
+    <p class="copy">Сага айта турган сөзүм ушул болчу.</p>
   </div>
 </section>
 <section class="final">
@@ -134,17 +134,17 @@ footer{text-align:center;padding:28px;color:#71677f;font-size:10px;letter-spacin
     <div class="big-heart">♡</div>
     <div class="kicker">акыркы сөз</div>
     <h2>Кечирип кой, Адина.</h2>
-    <p>Бул баракчаны кооз көрүнсүн деп эле жасаган жокмун. Айтайын деген сөзүмдү шашпай, чын көңүлдөн жеткиргим келди.</p>
-    <p>Баары жакшы болуп кетсе экен дейм. Өзүңдү жакшы кара.</p>
+    <p>Сага айтам деген сөзүмдү шашпай, чын көңүлдөн жеткиргим келди.</p>
+    <p>Баары жакшы болуп кетсе экен деп жүрөм..</p>
     <div class="signature">— чын жүрөктөн</div>
   </div>
 </section>
 </main>
 <section class="final" id="answer" style="min-height:90vh;padding-top:70px;padding-bottom:100px">
   <div class="section-wrap reveal visible">
-    <div class="kicker">кичинекей суроолор</div>
+    <div class="kicker">🔻</div>
     <h2>Мени кечирдиңби, Адина?</h2>
-    <p>Чын жүрөгүң менен жооп берчи. ❤️</p>
+    <p> ❤️</p>
     <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:34px 0 65px;position:relative;min-height:58px">
       <button class="btn" id="yesBtn">Ооба ❤️</button>
       <button class="btn" id="noBtn" style="border-color:#ffffff44;background:#ffffff0a;position:relative">Жок 🙈</button>
@@ -170,41 +170,10 @@ footer{text-align:center;padding:28px;color:#71677f;font-size:10px;letter-spacin
 <footer>КИЧИНЕКЕЙ БАРАКЧА · ЧЫН ЖҮРӨКТӨН ЖАСАЛДЫ</footer>
 </div>
 <canvas id="burst"></canvas>
-<script>
-const c=document.getElementById('stars'),ctx=c.getContext('2d');let w,h,stars=[];
-function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;stars=Array.from({length:Math.min(150,Math.floor(innerWidth/7))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,a:Math.random(),s:Math.random()*.012+.003}));}
-function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.a+=p.s;if(p.a>1||p.a<0)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2);ctx.fillStyle=`rgba(255,220,240,${Math.max(.12,p.a)})`;ctx.fill()}requestAnimationFrame(draw)}
-addEventListener('resize',resize);resize();draw();
-const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.16});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const b=document.getElementById('burst'),bc=b.getContext('2d');let bits=[];
-function burst(x,y){b.width=innerWidth*devicePixelRatio;b.height=innerHeight*devicePixelRatio;for(let i=0;i<34;i++){let a=Math.random()*Math.PI*2,s=Math.random()*4+1;bits.push({x:x*devicePixelRatio,y:y*devicePixelRatio,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,life:1,size:Math.random()*4+2})}}
-addEventListener('click',e=>{if(e.target.closest('button'))burst(e.clientX,e.clientY)});
-const noBtn=document.getElementById('noBtn');
-function dodgeNo(){const area=noBtn.parentElement.getBoundingClientRect();const maxX=Math.max(0,area.width-noBtn.offsetWidth);const maxY=95;noBtn.style.position='absolute';noBtn.style.left=(Math.random()*maxX)+'px';noBtn.style.top=(Math.random()*maxY)+'px';}
-noBtn.addEventListener('pointerenter',dodgeNo);noBtn.addEventListener('touchstart',e=>{e.preventDefault();dodgeNo()},{passive:false});noBtn.addEventListener('focus',dodgeNo);noBtn.addEventListener('click',e=>{e.preventDefault();dodgeNo()});
-document.getElementById('yesBtn').addEventListener('click',()=>{window.adinaForgave='Ооба';document.getElementById('yesMessage').style.display='block';document.getElementById('yesMessage').scrollIntoView({behavior:'smooth',block:'center'});});
-const birthday=document.getElementById('birthday'),flowers=document.getElementById('flowers'),status=document.getElementById('saveStatus'),share=document.getElementById('shareAnswers');
-document.getElementById('saveAnswers').addEventListener('click',async()=>{
- const data={birthday:window.adinaBirthday||birthday.value,flowers:flowers.value.trim(),forgave:window.adinaForgave||'Жооп берген жок'};
- if(!data.birthday&&!data.flowers){status.textContent='Азырынча жооп жазган жоксуң.';return;}
- try{localStorage.setItem('adinaAnswers',JSON.stringify(data));}catch(e){}
- status.textContent='Жооптор жөнөтүлүүдө...';
- try{
-   const r=await fetch('/api/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-   if(!r.ok) throw new Error('server');
-   status.textContent='Жооптор ийгиликтүү жөнөтүлдү. Рахмат! ❤️';
- }catch(e){
-   status.textContent='Сайт серверге туташкан эмес. Жооптор ушул түзмөктө сакталды. Төмөнкү баскыч менен көчүрүп жөнөтсөң болот.';
-   share.style.display='block';
- }
-});
-share.addEventListener('click',async()=>{const d={birthday:birthday.value,flowers:flowers.value.trim()};const text='Менин туулган күнүм: '+(window.adinaBirthday||d.birthday||'көрсөткөн жокмун')+'\nМага жаккан гүлдөр: '+(d.flowers||'жазган жокмун')+'\nКечирдимби: '+(window.adinaForgave||'жооп берген жок');try{await navigator.clipboard.writeText(text);status.textContent='Жооптор көчүрүлдү. Аны билдирүү катары жөнөтсөң болот.';}catch(e){status.textContent=text;}});
-
-// Эки баскычтуу ачуу: биринчи кадамдагы дата жооп катары да сакталат.
-// Бул чыныгы коопсуздук эмес, сайттын интерактивдүү кирүү экраны.
-const SECOND_PASSWORD = "ADINA2026"; // Кааласаң өзүң өзгөрт.
-window.adinaBirthday = "";
+</div>
+  <script>
+const SECOND_PASSWORD = "Адина"; // Экинчи сыр сөз...
+window.adinaBirthday = " "
 window.adinaForgave = "Жооп берген жок";
 document.getElementById('toStep2').addEventListener('click',()=>{
  const v=document.getElementById('birthdayGate').value;
